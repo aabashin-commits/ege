@@ -1,0 +1,160 @@
+/* subjects.css — блок 6 «Подготовим с нуля по нужному вам предмету».
+   Донор — секция «Выберите класс» основного сайта: синяя карточка с декор-вихрем
+   и сеткой белых карточек 4 / 2 / 1. Отличий от донора два: карточек 12, а не 8
+   (три ряда по четыре), и кнопка каждой карточки передаёт предмет в форму. */
+
+.subjects {
+  /* Сверху 0 — зазор даёт нижний padding предыдущей секции; по бокам общее поле */
+  padding: 0 var(--page-gap) 20px;
+}
+
+/* Внутреннее поле: 56 на 1920 → 20 по бокам на 1600 и ниже.
+   Сверху остаётся разгон под заголовок, с боков поле схлопывается. */
+.subjects__inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--gradient-accent);
+  padding: clamp(50px, 1.875vw + 20px, 56px) var(--card-pad) clamp(20px, 11.25vw - 160px, 56px);
+}
+
+/* Декор-вихрь: растянут на всю синюю карточку */
+.subjects__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.subjects__title {
+  position: relative;
+  z-index: 1;
+  color: var(--color-white);
+  font-size: var(--fs-h2);
+  line-height: 1.05;
+  margin-bottom: clamp(20px, 2.128cqw, 40px);
+}
+
+/* Приглушённая часть заголовка. На синем фоне серый нечитаем, поэтому
+   приглушаем не цветом из палитры, а полупрозрачным белым — так же,
+   как это сделано в баннере «Приходите познакомиться». */
+.subjects__title-muted { color: var(--color-light-blue); }
+
+.subjects__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap-cards);
+}
+
+.subjects__card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-white);
+  border-radius: var(--radius-btn);
+  padding: clamp(20px, 1.489cqw, 28px);
+  /* Резиновый минимум: карточки в ряду держат общую высоту, но при длинном
+     тексте на узкой ширине растут сами */
+  min-height: clamp(180px, 14.894cqw, 280px);
+}
+
+.subjects__card-title {
+  font-size: var(--fs-h4);
+  line-height: 1.1;
+  margin-bottom: clamp(10px, 0.851cqw, 16px);
+}
+
+.subjects__card-text {
+  font-size: var(--fs-small);
+  color: var(--color-black);
+  line-height: 1.5;
+  /* прижимает кнопку к низу карточки */
+  margin-bottom: auto;
+}
+
+.subjects__muted { color: var(--color-gray-2); }
+
+.subjects__btn {
+  align-self: flex-start;
+  margin-top: clamp(14px, 1.277cqw, 24px);
+}
+
+/* Розовая карточка — последняя в сетке (как «Экстернат» у донора):
+   замыкает третий ряд и не даёт ему выглядеть оборванным */
+.subjects__card--accent {
+  background: var(--color-pink);
+}
+
+.subjects__card--accent .subjects__card-title,
+.subjects__card--accent .subjects__card-text {
+  color: var(--color-white);
+}
+
+@media (max-width: 1024px) {
+  .subjects { padding: 0 var(--page-gap) 48px; }
+  .subjects__grid { grid-template-columns: repeat(2, 1fr); }
+  .subjects__inner { padding: 28px 20px; }
+  .subjects__card { min-height: 0; }
+}
+
+/* Телефоны 360–767: секция во всю ширину без скруглений, внутреннее поле 50/10,
+   заголовок по центру, карточки в один столбец. */
+@media (max-width: 767px) {
+  .subjects { padding: 0; }
+
+  .subjects__inner {
+    padding: var(--section-pad-y) 10px;
+    border-radius: 0;
+    /* ⚠️ На телефоне секция становится очень высокой (12 карточек в столбик),
+       и диагональ 135deg вырождается: переход укладывается в верхний угол,
+       там появляется тёмное пятно, а низ остаётся светлым. Берём вертикальный
+       вариант «Фонового синего» — тот же, что у hero на телефоне. */
+    background: var(--gradient-accent-v);
+  }
+
+  /* ⚠️ object-fit: cover здесь не годится: широкий вихрь в высокой секции
+     увеличивается в разы и вместо мягкого перелива даёт тёмное пятно вверху.
+     Прижимаем его к низу в натуральных пропорциях. */
+  .subjects__bg {
+    top: auto;
+    bottom: 0;
+    height: auto;
+    object-fit: contain;
+    object-position: bottom;
+  }
+
+  .subjects__title {
+    text-align: center;
+    line-height: 0.9;
+    margin-bottom: 20px;
+  }
+
+  .subjects__grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .subjects__card {
+    min-height: 0;
+    gap: 10px;
+    padding: 20px;
+  }
+
+  .subjects__card-title {
+    font-size: var(--fs-h3);
+    line-height: 0.9;
+    margin-bottom: 0;
+  }
+
+  .subjects__card-text { line-height: 1.4; }
+
+  .subjects__btn {
+    align-self: stretch;
+    margin-top: 10px;
+  }
+}

@@ -1,0 +1,275 @@
+/* hero.css — первый экран: скруглённая панель на градиенте с сеткой-текстурой,
+   слева пиллы локаций, H1 с подсветкой, сабтекст и CTA со стикером; справа дети.
+   Десктоп — по скрину клиента (17.07.2026); мобильного макета нет,
+   адаптив ниже 1280 приблизительный, сверить при получении макета. */
+
+/* Панель hero стоит от края на общее поле страницы: 20 на 1920, 10 с 1600
+   (Figma 1:3496 x=20 ширина 1880; фреймы адаптива 1:22842 и 1:21417 — x=10) */
+.hero { padding: 20px var(--page-gap) 0; }
+
+/* Внутреннее поле панели: 30 на 1200 (H1 при x=32, пиллы при x=30 — фрейм 1:21417),
+   50 на 1600 (H1 при x=50 — 1:22902), 60 на 1920.
+   ⚠️ Здесь min(), а не max(), как у большинства токенов: наклон отрезков падает
+   (5 → 3.125), кривая вогнутая, и кусочную функцию даёт именно минимум. */
+.hero {
+  --hero-pad: clamp(30px, min(5vw - 30px, 3.125vw), 60px);
+  padding: 20px var(--page-gap) 0;
+}
+
+.hero__panel {
+  position: relative;
+  overflow: hidden;
+  /* Высота панели: 470 на 1200 (1:21417), 690 на 1600 (1:22842), 695 на 1920
+     (замер по 1920.png: под CTA ~190px синего поля — инфо-карточки наезжают
+     на панель на 110px и не задевают кнопку со стикером).
+     Между 1200 и 1600 панель растёт круто, дальше почти не меняется — снова min(). */
+  min-height: clamp(470px, min(55vw - 190px, 1.5625vw + 665px), 695px);
+  padding: calc(var(--hero-pad) * 0.667) var(--hero-pad) var(--hero-pad);
+  /* Радиус: 20 на 1200, 30 на 1600 (оба замерены), 40 на 1920 (по 1920.png).
+     У панели он свой, крупнее общего --radius-card. */
+  border-radius: clamp(20px, max(2.5vw - 10px, 3.125vw - 20px), 40px);
+  background:
+    url('../assets/img/hero/hero-line.svg') right top / cover no-repeat,
+    var(--gradient-accent);
+}
+
+/* Ширина текстовой колонки: 720 на десктопе, но не больше 48% ширины панели —
+   иначе на 1200, где вырезка детей начинается уже с x=630 (1:21504),
+   текст залезал бы под неё. cqw — от .container (см. layout.css). */
+.hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: min(720px, 48cqw);
+  color: var(--color-white);
+}
+
+/* Пиллы локаций */
+.hero__locations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero__location {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  /* На этом лендинге у пилл нет иконки-пина (в отличие от донора, где слева
+     стоял map-pin), поэтому поле симметричное */
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-blue);
+  font-size: var(--fs-small);
+}
+
+.hero__location img { width: 24px; height: 24px; }
+
+/* Пилла-скидка. На синей панели белая пилла — нейтральный ярлык, а акция
+   должна читаться первой, поэтому она розовая: тот же акцент, что у всех CTA
+   страницы. ⚠️ Таймера обратного отсчёта нет (решение клиента 23.07.2026) —
+   плашка статична, JS под этот блок не заводится. */
+.hero__location--sale {
+  background: var(--color-pink);
+  color: var(--color-white);
+}
+
+/* Вертикальный ритм колонки — резиновый: на 1200 отступы сжимаются примерно
+   вдвое, как в 1:21417 (пиллы 30 → H1 93 → текст 183 → примечание 213 → CTA 284) */
+.hero__title { margin-top: clamp(20px, 1.667vw, 32px); }
+
+/* Подсветка строки в H1 */
+.hero__hl {
+  display: inline-block;
+  padding-inline: 12px;
+  margin-left: -12px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--color-light-blue) 40%, transparent);
+}
+
+.hero__desc {
+  margin-top: clamp(16px, 1.458vw, 28px);
+  font-size: var(--fs-text);
+}
+
+.hero__note {
+  margin-top: clamp(10px, 0.833vw, 16px);
+  font-size: var(--fs-small);
+}
+
+.hero__cta {
+  position: relative;
+  display: inline-block;
+  margin-top: clamp(20px, 1.667vw, 32px);
+}
+
+/* Стикер у правого нижнего угла кнопки, заходит на неё по диагонали */
+.hero__sticker {
+  position: absolute;
+  left: calc(100% - 23px);
+  bottom: -27px;
+  white-space: nowrap;
+  padding: 14px 24px;
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-pink);
+  font-size: var(--fs-btn);
+  transform: rotate(-8deg);
+  box-shadow: var(--shadow-card);
+}
+
+/* Декоративные палочки у кнопки и стикера */
+.hero__spark { position: absolute; }
+
+.hero__spark--btn {
+  top: -18px;
+  left: -16px;
+}
+
+.hero__spark--sticker {
+  right: -22px;
+  bottom: -10px;
+}
+
+/* Дети: прижаты к правому краю и низу панели.
+   Габарит задаётся двумя ограничениями сразу, и это делает вырезку резиновой:
+   высота 93% панели «командует» на 1920 (646×849 — как в макете), а на ширинах
+   ниже в дело вступает max-width 45.2cqw (= 848/1880) и вырезка едет вместе
+   с панелью: 714 на 1600 при макетных 693 (1:22929), 533 на 1200 при 510
+   (1:21504). Лишнюю высоту при этом съедает object-fit: contain, а
+   object-position прижимает картинку к низу — дети всегда «стоят» на кромке.
+   Ступень на 1280 (calc(100% - 120px)) больше не нужна. */
+.hero__kid {
+  position: absolute;
+  right: 30px;
+  bottom: 0;
+  height: 93%;
+  width: auto;
+  max-width: 45.2cqw;
+  object-fit: contain;
+  object-position: right bottom;
+}
+
+@media (max-width: 1024px) {
+  .hero { padding: 12px var(--page-gap) 0; }
+
+  .hero__panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 24px 20px 0;
+    border-radius: 24px;
+  }
+
+  /* Вырезка встаёт в поток под текст — резиновые ограничения десктопа снимаем,
+     иначе max-width в cqw и contain продолжали бы резать картинку */
+  .hero__kid {
+    position: static;
+    align-self: flex-end;
+    height: auto;
+    width: min(100%, 420px);
+    max-width: none;
+    object-fit: fill;
+    margin-top: 24px;
+  }
+}
+
+/* Телефоны 360–767 — фрейм 1:8279, синее поле 1:8280 (360×1448 от y=49).
+   Панель во всю ширину без скруглений, внутренний отступ 20.
+   Y-координаты нод пересчитаны в отступы относительно верха панели (49):
+   пиллы 69→20, H1 185, текст 277, примечание 327, CTA 397, дети 471. */
+@media (max-width: 767px) {
+  /* Градиент переехал на .hero-group (см. ниже) — панель прозрачная,
+     иначе на стыке с инфо-карточками была бы видна вторая заливка */
+  .hero-group { background: var(--gradient-accent-v); }
+
+  .hero { padding: 0; }
+
+  .hero__panel {
+    padding: 20px var(--section-pad-x) 0;
+    border-radius: 0;
+    background: url('../assets/img/hero/hero-line.svg') right top / cover no-repeat;
+  }
+
+  .hero__content { max-width: none; }
+
+  .hero__locations { gap: 10px; }
+
+  /* Пилла 1:8366: padding 8/14, радиус 30, иконка 20 */
+  .hero__location {
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: var(--fs-text);
+  }
+
+  .hero__location img { width: 20px; height: 20px; }
+
+  .hero__title { margin-top: 40px; }
+
+  /* Текстовые ноды 1:8375 и 1:8376 — 280 при контенте 320: по этой ширине
+     ложатся переносы макета. Доля, а не px, чтобы тянулось до 767. */
+  .hero__desc {
+    max-width: 87.5%;
+    margin-top: 16px;
+  }
+
+  .hero__note {
+    max-width: 87.5%;
+    margin-top: 10px;
+  }
+
+  .hero__cta {
+    display: block;
+    margin-top: 30px;
+  }
+
+  /* Стикер 1:8381 стоит от x=149 при контенте 20…340, то есть прижат вправо
+     с полем ~21 и свисает под кнопку. Десктопное `left: 100%` увело бы его
+     за экран: там кнопка узкая, а на телефоне она во всю ширину. */
+  .hero__sticker {
+    left: auto;
+    right: 20px;
+    bottom: -32px;
+    padding: 10px 20px;
+    font-size: var(--fs-text);
+  }
+
+  .hero__spark--btn {
+    top: -11px;
+    left: -9px;
+    width: 14px;
+    height: 16px;
+  }
+
+  .hero__spark--sticker {
+    right: -14px;
+    bottom: -8px;
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Дети 1:8350: x=10…350 при поле секции 20, то есть на 10 шире контента.
+     max-width: none — иначе глобальное `img { max-width: 100% }` съедает эти 20px */
+  .hero__kid {
+    align-self: stretch;
+    width: calc(100% + 20px);
+    max-width: none;
+    margin: 26px -10px 0;
+  }
+
+  /* Подсветка второй строки примечания (1:8338, 283×20).
+     ⚠️ Только на телефоне: в десктопном макете её нет (проверено по 1920.png).
+     Заливка картинкой с явной высотой — как у остальных маркеров проекта,
+     обычный фон инлайна залил бы content area шрифта и вышел бы выше макетных 20. */
+  .hero__note-hl {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2));
+    background-size: 100% 1.35em;
+    background-position: 0 50%;
+    background-repeat: no-repeat;
+    padding-inline: 3px;
+    margin-left: -3px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+}

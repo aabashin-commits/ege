@@ -1,0 +1,122 @@
+/* formats.css — блок 11 «Выберите формат обучения».
+   Голубая карточка с декор-вихрем: сверху заголовок и CTA в ряд, под ними
+   чек-лист состава курса в две колонки. Донор — блок «Нет домашних заданий»
+   основного сайта (та же заливка --color-light-blue и тот же вихрь). */
+
+.formats {
+  padding-block: 40px;
+}
+
+.formats__card {
+  position: relative;
+  /* Вихрь шире карточки — лишнее срезает скругление */
+  overflow: hidden;
+  padding: var(--card-pad);
+  background: var(--color-light-blue);
+  border-radius: var(--radius-card);
+}
+
+/* Декор-вихрь лежит под всем содержимым. ⚠️ max-width: none обязателен:
+   глобальное `img { max-width: 100% }` из base.css иначе схлопнет ленту
+   до ширины карточки, и вместо мягкого перелива получится полоса. */
+.formats__wave {
+  position: absolute;
+  right: -8cqw;
+  bottom: -14cqw;
+  width: 55cqw;
+  height: auto;
+  max-width: none;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.formats__head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(20px, 2.128cqw, 40px);
+  margin-bottom: clamp(24px, 2.128cqw, 40px);
+}
+
+.formats__title {
+  font-size: var(--fs-h2);
+  line-height: 1.05;
+}
+
+.formats__title-hl { color: var(--color-blue); }
+
+.formats__btn { flex: none; }
+
+/* Чек-лист в две колонки. column-count, а не grid: список читается сверху
+   вниз по левой колонке, потом по правой — как в макете референса, и при
+   любом числе пунктов колонки делятся сами. */
+.formats__list {
+  position: relative;
+  z-index: 1;
+  column-count: 2;
+  column-gap: clamp(20px, 2.128cqw, 40px);
+}
+
+.formats__item {
+  /* break-inside — чтобы пункт не разорвало между колонками пополам */
+  break-inside: avoid;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(10px, 0.851cqw, 16px);
+  padding-block: clamp(8px, 0.638cqw, 12px);
+  line-height: 1.4;
+}
+
+/* Галочка нарисована двумя границами повёрнутого прямоугольника: отдельного
+   ассета не нужно, а цвет берётся из палитры и меняется одной переменной */
+.formats__item::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 11px;
+  margin-top: 0.35em;
+  border: solid var(--color-pink);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+@media (max-width: 1024px) {
+  .formats__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .formats__list { column-count: 1; }
+}
+
+@media (max-width: 767px) {
+  /* Секция типа A: во всю ширину, без скруглений, внутреннее поле 50/20.
+     Боковое поле даёт .container — на телефоне его нужно погасить,
+     иначе карточка не дойдёт до краёв экрана. */
+  .formats { padding-block: 0 50px; }
+
+  .formats > .container { padding-inline: 0; }
+
+  .formats__card {
+    padding: var(--section-pad-y) var(--section-pad-x);
+    border-radius: 0;
+  }
+
+  .formats__head {
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  /* Вихрь привязан к низу карточки: сверху лежит текст, и лента,
+     заходящая на него, съедала бы читаемость */
+  .formats__wave {
+    right: -20%;
+    bottom: -10%;
+    width: 120%;
+  }
+
+  .formats__btn { align-self: stretch; }
+}

@@ -1,0 +1,124 @@
+/* license.css — блок 7 «Лицензия и стандарты обучения».
+   Две белые карточки в ряд. Донор — карточки `.about-card` основного сайта:
+   слева текстовая колонка, справа «вещественное доказательство» (скан
+   лицензии в одной карточке, бейджи ФГОС/ФИПИ в другой). */
+
+.license {
+  padding-block: 40px;
+}
+
+.license__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-cards);
+}
+
+.license__card {
+  position: relative;
+  /* Скан выступает за правый край — лишнее срезаем скруглением карточки */
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.128cqw, 40px);
+  min-height: clamp(200px, 15.957cqw, 300px);
+  padding: var(--card-pad);
+  background: var(--color-white);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* Текстовая колонка не должна доезжать до скана: доля, а не px, — тогда
+   зазор держится на любой промежуточной ширине */
+.license__text {
+  flex: 1 1 auto;
+  max-width: 68%;
+}
+
+.license__card-title {
+  font-size: var(--fs-h3);
+  line-height: 0.9;
+  margin-bottom: clamp(12px, 1.064cqw, 20px);
+}
+
+.license__card-desc {
+  color: var(--color-gray-2);
+  line-height: 1.5;
+}
+
+/* Тёмный акцент внутри абзаца — как в карточках «О нас» на основном сайте */
+.license__accent { color: var(--color-black); }
+
+.license__number {
+  margin-top: clamp(12px, 1.064cqw, 20px);
+  font-size: var(--fs-small);
+  color: var(--color-blue-chip);
+}
+
+/* Скан лицензии: приподнят тенью и слегка наклонён — приём с основного сайта.
+   Ширина долей карточки с потолком в макетных px, иначе на широком экране
+   документ раздувается и перевешивает текст. */
+.license__scan {
+  flex: none;
+  width: min(26%, 200px);
+  height: auto;
+  max-width: none;
+  border-radius: 4px;
+  box-shadow: var(--shadow-photo);
+  transform: rotate(-4deg);
+}
+
+/* Бейджи ФГОС/ФИПИ во второй карточке */
+.license__badges {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.064cqw, 20px);
+}
+
+.license__badges img {
+  width: clamp(70px, 7.447cqw, 140px);
+  height: auto;
+}
+
+/* Второй бейдж чуть мельче и наклонён — пара выглядит живее, чем две
+   одинаковые иконки в ряд (тот же приём, что в баннере «ЕГЭ на 90+») */
+.license__badges img:last-child {
+  width: clamp(58px, 6.223cqw, 117px);
+  transform: rotate(8deg);
+}
+
+@media (max-width: 1280px) {
+  .license__grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 767px) {
+  .license { padding-block: 0 50px; }
+
+  /* Карточки типа B: 340 при поле 10, внутренний отступ 20, зазор 10 */
+  .license__grid { gap: 10px; }
+
+  .license__card {
+    /* Скан и бейджи уходят под текст: в 340px ряд из двух колонок
+       оставляет тексту ~150px, а это две-три буквы в строке */
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .license__text { max-width: none; }
+
+  .license__card-title { font-size: var(--fs-h3); }
+
+  .license__scan {
+    width: min(45%, 156px);
+    align-self: center;
+    transform: none;
+  }
+
+  .license__badges { align-self: center; }
+
+  .license__badges img { width: 100px; }
+  .license__badges img:last-child { width: 84px; }
+}

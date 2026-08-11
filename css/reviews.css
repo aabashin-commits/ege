@@ -1,0 +1,150 @@
+/* reviews.css — блок 16 «Отзывы».
+   ⚠️ От одноимённого блока основного сайта здесь только имя: там сетка
+   видео-плиток с лайтбоксом, тут — текстовые цитаты. Фото учеников нет,
+   поэтому аватар собран из инициалов средствами CSS: когда клиент пришлёт
+   портреты, достаточно будет положить <img> в .reviews__avatar. */
+
+.reviews {
+  padding-block: 40px;
+}
+
+.reviews__card {
+  padding: var(--card-pad);
+  background: var(--color-white);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.reviews__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(20px, 2.128cqw, 40px);
+  margin-bottom: clamp(20px, 2.128cqw, 40px);
+}
+
+.reviews__title {
+  font-size: var(--fs-h2);
+  line-height: 1.05;
+}
+
+.reviews__title-hl { color: var(--color-blue); }
+
+.reviews__note {
+  flex: 0 1 32%;
+  color: var(--color-gray-2);
+  line-height: 1.5;
+}
+
+.reviews__note-hl { color: var(--color-black); }
+
+.reviews__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap-cards);
+}
+
+/* Плитка отзыва — на светлой заливке, а не белой: карточка блока уже белая,
+   и белые плитки на ней не читались бы как отдельные элементы */
+.reviews__item {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 1.277cqw, 24px);
+  min-height: clamp(200px, 14.362cqw, 270px);
+  padding: clamp(20px, 1.596cqw, 30px);
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+}
+
+.reviews__person {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.064cqw, 20px);
+}
+
+/* Аватар из инициалов. Круг фиксированной пропорции: flex: none обязателен,
+   иначе длинное имя рядом сожмёт его в овал. */
+.reviews__avatar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(48px, 3.19cqw, 60px);
+  aspect-ratio: 1;
+  border-radius: var(--radius-pill);
+  background: var(--color-light-blue);
+  color: var(--color-blue-chip);
+  font-size: var(--fs-text);
+  letter-spacing: 0.02em;
+}
+
+.reviews__name {
+  font-size: var(--fs-text);
+  line-height: 1.2;
+}
+
+.reviews__result {
+  margin-top: 4px;
+  font-size: var(--fs-small);
+  color: var(--color-blue);
+}
+
+/* Цитата: кавычки-ёлочки уже стоят в тексте, поэтому дополнительного
+   декора не даём — только курсивный ритм за счёт межстрочного */
+.reviews__quote {
+  color: var(--color-gray-1);
+  line-height: 1.5;
+}
+
+@media (max-width: 1280px) {
+  .reviews__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .reviews__note { flex: 1 1 auto; }
+
+  .reviews__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 1024px) {
+  .reviews__item { min-height: 0; }
+}
+
+/* Телефоны 360–767: сетка превращается в горизонтальную ленту со стрелками
+   (поведение — js/reviews.js). Карточка блока становится секцией типа A. */
+@media (max-width: 767px) {
+  .reviews { padding-block: 0 50px; }
+
+  .reviews > .container { padding-inline: 0; }
+
+  .reviews__card {
+    padding: var(--section-pad-y) var(--section-pad-x);
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .reviews__head {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .reviews__grid {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    margin-bottom: 20px;
+  }
+
+  .reviews__grid::-webkit-scrollbar { display: none; }
+
+  .reviews__item {
+    flex: 0 0 100%;
+    min-height: 0;
+    padding: 20px;
+    scroll-snap-align: start;
+  }
+}

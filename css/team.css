@@ -1,0 +1,140 @@
+/* team.css — блок 14 «У каждого ученика есть команда на пути к успеху».
+   Три карточки: круглое фото, роль, три пункта.
+   Донор — карточки педсостава в блоке «О нас» основного сайта: то же круглое
+   фото на светлой подложке и те же пропорции карточки. */
+
+.team {
+  padding-block: 40px;
+}
+
+.team__title {
+  font-size: var(--fs-h2);
+  line-height: 1.05;
+  margin-bottom: clamp(20px, 2.128cqw, 40px);
+}
+
+.team__title-muted { color: var(--color-gray-2); }
+
+.team__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap-cards);
+}
+
+.team__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--card-pad);
+  background: var(--color-white);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* Круг под фото: у исходников педагогов белый фон, поэтому фото садится
+   на светлую подложку --color-gray-3 — так же, как в блоке «О нас».
+   overflow: hidden обрезает кадр по кругу. */
+.team__photo-wrap {
+  width: clamp(120px, 9.574cqw, 180px);
+  aspect-ratio: 1;
+  margin-bottom: clamp(16px, 1.596cqw, 30px);
+  border-radius: var(--radius-pill);
+  background: var(--color-gray-3);
+  overflow: hidden;
+}
+
+/* Фото по ширине круга, низом вровень: у портретов лицо в верхней трети,
+   и при центрировании макушка уезжала бы под край круга */
+.team__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.team__role {
+  font-size: var(--fs-h3);
+  line-height: 0.9;
+  margin-bottom: clamp(12px, 1.064cqw, 20px);
+}
+
+.team__points {
+  display: grid;
+  gap: clamp(8px, 0.638cqw, 12px);
+  text-align: left;
+  width: 100%;
+}
+
+.team__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(10px, 0.851cqw, 16px);
+  font-size: var(--fs-small);
+  color: var(--color-gray-2);
+  line-height: 1.5;
+}
+
+/* Маркер-галочка нарисован границами повёрнутого прямоугольника —
+   тот же приём, что в чек-листе блока «Форматы обучения» */
+.team__points li::before {
+  content: '';
+  flex: none;
+  width: 5px;
+  height: 9px;
+  margin-top: 0.4em;
+  border: solid var(--color-blue);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+@media (max-width: 1024px) {
+  .team__list { grid-template-columns: 1fr; }
+
+  /* В одну колонку карточка становится очень широкой: фото уезжает в центр,
+     а текст под ним растягивается на всю ширину и читается тяжело.
+     Поэтому на планшете и ниже — фото слева, текст справа. */
+  .team__card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: clamp(20px, 3vw, 30px);
+    align-items: start;
+    text-align: left;
+  }
+
+  .team__photo-wrap {
+    grid-row: span 2;
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .team { padding-block: 0 50px; }
+
+  .team__title { margin-bottom: 20px; }
+
+  /* Карточки типа B: 340 при поле 10, внутренний отступ 20, зазор 10 */
+  .team__list { gap: 10px; }
+
+  .team__card {
+    /* Обратно в колонку: на 340px двухколоночная сетка оставляет тексту
+       около 160px, и пункты ломаются на 4–5 строк каждый */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .team__photo-wrap {
+    width: 120px;
+    align-self: center;
+    margin-bottom: 20px;
+  }
+
+  .team__role {
+    align-self: flex-start;
+    margin-bottom: 10px;
+  }
+
+  .team__points li { font-size: var(--fs-text); }
+}

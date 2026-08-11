@@ -1,0 +1,76 @@
+/* payment.css — блок 13 «Делаем учёбу доступной для каждого».
+   Заголовок и четыре карточки со способами оплаты.
+   Донор — ряд инфо-карточек основного сайта. */
+
+.payment {
+  padding-block: 40px;
+}
+
+.payment__title {
+  font-size: var(--fs-h2);
+  line-height: 1.05;
+  margin-bottom: clamp(20px, 2.128cqw, 40px);
+}
+
+.payment__title-muted { color: var(--color-gray-2); }
+
+.payment__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap-cards);
+}
+
+.payment__card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(16px, 1.25vw, 24px);
+  /* Резиновый минимум: карточки ряда держат общую высоту, при длинном
+     тексте на узкой ширине растут сами */
+  min-height: clamp(180px, 13.83cqw, 260px);
+  padding: clamp(20px, 1.702cqw, 32px);
+  background: var(--color-white);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.payment__name {
+  font-size: var(--fs-h4);
+  line-height: 1.2;
+}
+
+.payment__text {
+  color: var(--color-gray-2);
+  line-height: 1.5;
+}
+
+/* Смысловая часть фразы («13% от стоимости», «без переплат») — синим:
+   это цифры, ради которых блок и читают */
+.payment__accent { color: var(--color-blue); }
+
+@media (max-width: 1280px) {
+  .payment__list { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 767px) {
+  .payment { padding-block: 0 50px; }
+
+  .payment__title { margin-bottom: 20px; }
+
+  /* Карточки типа B: 340 при поле 10, внутренний отступ 20, зазор 10 */
+  .payment__list {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .payment__card {
+    min-height: 0;
+    gap: 10px;
+    padding: 20px;
+  }
+
+  .payment__name {
+    font-size: var(--fs-h3);
+    line-height: 0.9;
+  }
+}

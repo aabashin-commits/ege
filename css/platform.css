@@ -1,0 +1,113 @@
+/* platform.css — блок 15 «Платформа, с которой ЕГЭ — это просто».
+   Бенто 2 + 3: в первом ряду «Теория» и широкие «Тренажёры», во втором —
+   три равные карточки. Донор — бенто факультативов основного сайта,
+   включая мобильную карусель через display: contents. */
+
+.platform {
+  padding-block: 40px;
+}
+
+.platform__title {
+  font-size: var(--fs-h2);
+  line-height: 1.05;
+  margin-bottom: clamp(20px, 2.128cqw, 40px);
+}
+
+.platform__title-hl { color: var(--color-blue); }
+
+.platform__row {
+  display: flex;
+  gap: var(--gap-cards);
+  margin-bottom: var(--gap-cards);
+}
+
+.platform__row:last-child { margin-bottom: 0; }
+
+.platform__card {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(16px, 1.596cqw, 30px);
+  /* Резиновый минимум: карточки держат пропорцию ряда, но при длинном тексте
+     на узкой ширине растут сами — фиксированных высот в проекте нет */
+  min-height: clamp(180px, 15.266cqw, 287px);
+  padding: clamp(16px, 1.596cqw, 30px);
+  background: var(--color-white);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* «Тренажёры» шире соседа: у карточки самый длинный текст в блоке, и в равной
+   колонке он ломался бы на две строки больше остальных. Доля ряда, а не px,
+   чтобы карточка сжималась вместе с ним и не требовала своей ступени. */
+.platform__card--wide {
+  flex: 0 0 62%;
+}
+
+.platform__name {
+  font-size: var(--fs-h4);
+  line-height: 1.2;
+  margin-bottom: clamp(8px, 0.638cqw, 12px);
+}
+
+/* Кегль на 2 пункта выше общего мелкого текста — как у описаний факультативов
+   на основном сайте (на 12px описания читаются тяжело) */
+.platform__sub {
+  font-size: calc(var(--fs-small) + 2px);
+  color: var(--color-gray-2);
+  line-height: 1.5;
+}
+
+@media (max-width: 1024px) {
+  .platform__row { flex-wrap: wrap; }
+
+  .platform__card,
+  .platform__card--wide {
+    flex: 1 1 calc(50% - 10px);
+    min-height: 240px;
+  }
+}
+
+/* Телефоны 360–767: бенто превращается в горизонтальную карусель,
+   под ней строка стрелок (поведение — js/platform.js). */
+@media (max-width: 767px) {
+  .platform { padding-block: 0 50px; }
+
+  .platform__title { margin-bottom: 20px; }
+
+  /* Лента: ряды бенто раскрываются в общий трек через display: contents,
+     поэтому все пять карточек становятся её прямыми детьми и разметку
+     перестраивать не пришлось. */
+  .platform__grid {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    margin-bottom: 20px;
+  }
+
+  .platform__grid::-webkit-scrollbar { display: none; }
+
+  .platform__row { display: contents; }
+
+  .platform__card,
+  .platform__card--wide {
+    flex: 0 0 100%;
+    min-height: 229px;
+    gap: 20px;
+    padding: 20px;
+    scroll-snap-align: start;
+  }
+
+  .platform__name {
+    font-size: var(--fs-h3);
+    line-height: 0.9;
+    margin-bottom: 10px;
+  }
+
+  .platform__sub { font-size: calc(var(--fs-text) + 2px); }
+}

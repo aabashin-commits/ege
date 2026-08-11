@@ -1,0 +1,137 @@
+/* header.css — шапка по скрину клиента: лого слева, якоря справа, без CTA;
+   мобильное меню по «фото тз/360 меню.png».
+   Липкость при скролле не подтверждена — пока шапка статичная (header.js готов к доработке). */
+
+.header {
+  position: relative;
+  z-index: 50;
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  height: 88px;
+  /* Шапка НЕ следует общему полю страницы (--page-gap): в Figma у неё собственный
+     padding 16px 30px 16px 20px, одинаковый на 1920, 1600 и 1200 (ноды 1:7109,
+     1:22822, 1:21397). Поэтому поля заданы явно и перекрывают .container. */
+  padding-inline: 20px 30px;
+}
+
+.header__logo { flex: none; }
+
+.header__logo img { height: 29px; width: auto; }
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-left: auto;
+  font-size: var(--fs-btn);
+}
+
+/* Ховер пунктов не показан в макетах — синий как временное решение */
+.header__link { transition: color 0.25s ease; }
+.header__link:hover { color: var(--color-blue); }
+
+/* Бургер (виден ≤1280) */
+.header__burger {
+  display: none;
+  color: var(--color-pink);
+  padding: 8px;
+  margin-right: -8px;
+}
+
+/* Мобильное меню (360 меню.png): белая плашка с лого и крестиком, ниже — градиент */
+.header__menu {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  flex-direction: column;
+  background: var(--gradient-accent);
+  overflow-y: auto;
+}
+
+.header__menu.is-open { display: flex; }
+
+/* Замеры по «360 меню.png»: белая плашка 49px, лого от x=10,
+   пункты 16px с шагом 30 от левого края 20, CTA 320×48 с отступом 20. */
+.header__menu-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 49px;
+  padding-inline: 10px;
+  background: var(--color-white);
+}
+
+.header__menu-bar img { height: 29px; width: auto; }
+
+.header__menu-close {
+  color: var(--color-pink);
+  padding: 8px;
+}
+
+.header__menu-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  /* шаг между пунктами 30px = строка 16×1.4 (22.4) + 8 */
+  gap: 8px;
+  padding: 36px 20px 0;
+  color: var(--color-white);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* Плашка 320×48 с полем 20 («360 меню.png»). Высота задаётся явно, а не
+   отступами общего .btn, — поэтому здесь же padding: 0.
+   flex: none обязателен: кнопка — элемент колонки-меню с overflow-y: auto,
+   и на низком экране флексбокс сжал бы её по высоте. */
+.header__menu-cta {
+  flex: none;
+  width: calc(100% - 40px);
+  height: 48px;
+  padding: 0;
+  margin: 56px 20px 40px;
+}
+
+@media (max-width: 1280px) {
+  .header__inner { height: 64px; }
+
+  .header__nav { display: none; }
+
+  .header__burger { display: block; }
+}
+
+/* Телефоны 360–767: шапка 49px, лого 108×29 от левого края 10,
+   бургер 30×30 у правого края 10 (ноды 1:8340 и 1:14450) */
+@media (max-width: 767px) {
+  .header__inner {
+    height: 49px;
+    gap: 16px;
+    padding-inline: 10px;
+  }
+
+  .header__logo img { height: 29px; }
+
+  .header__burger {
+    padding: 0;
+    margin-right: 0;
+  }
+
+  .header__burger svg { width: 30px; height: 30px; }
+
+  /* ⚠️ Здесь НЕТ переопределения .header__menu-cta (жалоба клиента 21.07.2026
+     «в бургер-меню кнопка узкого размера»). Стояло `width: auto; height: auto`
+     в расчёте на то, что размеры даст общий .btn, — но `padding: 0` из базового
+     правила блока перебивает резиновые отступы .btn (специфичность равная,
+     header.css подключён после layout.css). Высота схлопывалась до строки
+     текста: 335×22 вместо макетных 48 — и в Safari, и в Chrome.
+     Базовое правило и так даёт ровно макет: на 360 это 320×48. */
+}
